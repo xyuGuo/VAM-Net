@@ -1,0 +1,94 @@
+# VAM-Net: Key Model and Training Hyperparameters
+# Dataset: LRS2；LRS3；VOXCeleb2
+# Number of separation iterations: R = 4 / 8 / 12
+
+# Visual encoder
+videonet:
+  model_name: FRCNNVideoModel
+  backbone_type: resnet
+  relu_type: prelu
+  width_mult: 1.0
+
+# Model architecture
+audionet:
+  n_src: 1
+  pretrained_vout_chan: 512
+
+  audio_bn_params:
+    out_chan: 256
+    kernel_size: 1
+    pre_norm_type: gLN
+    pre_act_type: ReLU
+
+  enc_dec_params:
+    encoder_type: STFTEncoder
+    decoder_type: STFTDecoder
+    win: 512
+    hop_length: 128
+    out_chan: 256
+    kernel_size: 3
+
+  audio_params:
+    audio_net: TFGM_Net
+    num_blocks: 2
+    repeats: 4
+    shared: true
+
+  video_params:
+    video_net: TDANet
+    hid_chan: 64
+    kernel_size: 3
+    stride: 2
+    upsampling_depth: 4
+    repeats: 1
+    norm_type: BatchNorm1d
+    act_type: PReLU
+    layers:
+      layer_1:
+        layer_type: GlobalAttention
+        ffn_name: FeedForwardNetwork
+        kernel_size: 3
+        n_head: 8
+        dropout: 0.1
+
+  fusion_params:
+    fusion_type: DGL_Fusion
+
+  mask_generation_params:
+    mask_generator_type: MaskGenerator
+    mask_act: ReLU
+    RI_split: true
+
+  anchor_params:
+    enabled: true
+    num_anchors: 8
+    anchor_dim: 64
+    anchor_dropout: 0.1
+    use_positional_encoding: true
+    attention_dim: 64
+    hidden_dim: 64
+    
+
+# Training configuration
+training:
+  epochs: 200
+  batch_size: 4
+  half_lr: true
+  early_stop: true
+  online_mix: false
+
+# Optimization
+optim:
+  optimizer: adamw
+  lr: 0.001
+  weight_decay: 0.1
+
+# Learning rate scheduling
+sche:
+  patience: 49
+  factor: 0.5
+
+# Data configuration
+data:
+  sample_rate: 16000
+  segment: 2.0
