@@ -15,7 +15,7 @@ A5 (w/o VAC & ACAM) and A6 (full VAM-Net).
 | 4 | A6 | 0.98 | 15.2 | 3.16 |
 | 8 | A5 | 0.79 | 15.8 | 3.20 |
 | 8 | A6 | 0.98 | 16.3 | 3.27 |
-| 12 | A5 | 0.79 | TBD | TBD |
+| 12 | A5 | 0.79 | 16.0 | 3.21 |
 | 12 | A6 | 0.98 | 16.6 | 3.31 |
 
 ## Performance Gains
@@ -24,7 +24,7 @@ A5 (w/o VAC & ACAM) and A6 (full VAM-Net).
 |---|---:|---:|
 | 4 | +0.2 | 0.19 |
 | 8 | +0.5 | 0.19 |
-| 12 | +0.7 | 0.19 |
+| 12 | +0.6 | 0.19 |
 
 The results support the effectiveness of repeated
 visual guidance in deeper iterative separation,
